@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import Iso from '../components/Iso.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { team } from '../data/site';
+const leaders = team.filter((p) => p.group === 'ledelse');
+const timeline = [
+  { year: '1975', title: 'Kjelsberg Transport etableres', text: 'Starten på 50 år med tømming, spyling og vedlikehold for trønderne.' },
+  { year: '2021', title: 'En del av Norva24', text: 'Oppkjøpet av Kjelsberg Transport fra Melhus styrker Norva24s posisjon i Trøndelag.' },
+  { year: '2025', title: 'Ny avdeling på Fosen', text: 'Norva24 Kjelsberg Transport etablerer ny avdeling på Fosen og styrker tilstedeværelsen i Midt-Norge. Samme år: 50 år.' },
+  { year: '2026', title: 'Sterkere i Trøndelag', text: 'Aqua Rørservice fra Tiller i Trøndelag blir en del av Norva24-familien.' },
+];
+const pillars = [
+  { icon: 'pin', title: 'Lokal kunnskap', text: 'Vi kjenner Trøndelags «undergrunn» som vår egen lomme – og er raskt på plass når behovet oppstår.' },
+  { icon: 'users', title: 'Internasjonal styrke', text: 'Med hele Norva24 i ryggen kan vi tilby enda flere tjenester, mer spesialkompetanse og flere spesialbiler.' },
+  { icon: 'shield', title: 'Trygt for folk og miljø', text: 'Kvalitet, helse, miljø og sikkerhet ligger i bunn for alt vi gjør – på hver eneste jobb.' },
+];
+---
+<Base title="Om oss | Norva24 Kjelsberg Transport" current="om-oss" description="Norva24 Kjelsberg Transport har hjulpet trønderne i 50 år. Lokal kunnskap og internasjonal styrke.">
+  <section class="ohero">
+    <Iso mono class="ohero__iso" />
+    <div class="container">
+      <nav class="crumbs reveal" aria-label="Brødsmuler"><a href="/">Kjelsberg Transport</a><span>/</span><strong>Om oss</strong></nav>
+      <h1 class="display reveal" data-delay="1">50 år i<br /><span class="accent">Trøndelag</span></h1>
+      <div class="ohero__grid">
+        <p class="lead reveal" data-delay="2">I 50 år har vi i Norva24 Kjelsberg Transport levert tjenester til fylkets innbyggere og bedrifter. Årlig inspiserer og spyler vi milevis med rør, tømmer flere tusen kubikk med fett, sand og septik – i tillegg til en rekke andre tjenester.</p>
+        <img class="ohero__badge reveal" data-delay="3" src="/brand/kjelsberg-50ar.png" alt="Kjelsberg Transport 50 år – since 1975" width="575" height="420" />
+      </div>
+    </div>
+  </section>
+
+  <section class="duo container">
+    <figure class="photo duo__a reveal"><img src="/images/nyhet-apen-dag.webp" alt="Norva24 Kjelsberg Transport-bil ved avdelingen på Fosen" loading="lazy" /></figure>
+    <figure class="photo duo__b reveal" data-delay="1"><img src="/images/nyhet-feiing.webp" alt="Feiebil fra Kjelsberg Transport på flyplass" loading="lazy" /></figure>
+    <div class="duo__card reveal" data-delay="2">
+      <Iso mono class="duo__iso" />
+      <p class="duo__q">«Vi kjenner Trøndelags undergrunn som vår egen lomme.»</p>
+      <span>Norva24 Kjelsberg Transport</span>
+    </div>
+  </section>
+
+  <section class="section pillars">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow"><Iso />Lokal kunnskap og internasjonal styrke</p><h2 class="h2">Du kan stole<br />på oss</h2></div>
+        <p class="sec-head__p">Vår lokale tilstedeværelse er avgjørende for å kunne yte den beste servicen til alle våre kunder. Samtidig gir vår internasjonale bredde oss muligheten til å tilby enda flere tjenester enn tidligere.</p>
+      </div>
+      <div class="pillars__grid">
+        {pillars.map((p, i) => (
+          <article class="pillar reveal" data-delay={String(i + 1)}>
+            <span class="pillar__ic"><Icon name={p.icon} size={28} /></span>
+            <h3 class="h3">{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft history">
+    <div class="container">
+      <div class="sec-head reveal"><div><p class="eyebrow"><Iso />Vår historie</p><h2 class="h2">Fra Melhus<br />til hele Midt‑Norge</h2></div></div>
+      <ol class="tl">
+        {timeline.map((t, i) => (
+          <li class="tl__item reveal" data-delay={String(i + 1)}>
+            <span class="tl__dot"><Iso /></span>
+            <span class="tl__year">{t.year}</span>
+            <h3 class="h3">{t.title}</h3>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section group">
+    <div class="container group__grid">
+      <div class="reveal">
+        <p class="eyebrow"><Iso />Hele Norva24 i ryggen</p>
+        <h2 class="h2">Nordens største på kritisk infrastruktur</h2>
+        <p class="lead">Norva24 ble etablert i 2015 da flere mindre lokale selskaper slo seg sammen. I dag er vi den største aktøren i Norden, med lokasjoner i Norge, Sverige, Danmark og en betydelig tilstedeværelse i Tyskland.</p>
+        <p>Vi tilbyr et bredt spekter av tjenester til private aktører, bedriftsmarkedet og offentlige instanser – og samarbeider med store aktører som har ansvar for vedlikehold av infrastruktur under bakkenivå.</p>
+      </div>
+      <dl class="nums reveal" data-delay="1">
+        <div><dd data-count="2100">2 100</dd><dt>Ansatte</dt></div>
+        <div><dd data-count="1500">1 500</dd><dt>Kjøretøy</dt></div>
+        <div><dd data-count="88">88</dd><dt>Avdelinger</dt></div>
+        <div><dd><span data-count="4.2">4,2</span></dd><dt>Omsetning (mrd NOK)</dt></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--sky leaders">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow"><Iso />Ledelsen</p><h2 class="h2">Folka som<br />styrer skuta</h2></div>
+        <a href="/#kontaktpersoner" class="link-arrow">Se alle kontaktpersoner <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="leaders__grid">
+        {leaders.map((p, i) => (
+          <article class="leader reveal" data-delay={String(i + 1)}>
+            <div class="leader__img photo"><img src={`/images/team/${p.img}.webp`} alt={p.name} loading="lazy" /></div>
+            <h3>{p.name}</h3>
+            <p>{p.role}</p>
+            <div class="leader__links">
+              <a href={`tel:${p.phone.replace(/\s/g, '')}`} aria-label={`Ring ${p.name}`}><Icon name="phone" size={18} /></a>
+              <a href={`mailto:${p.email}`} aria-label={`Send e-post til ${p.name}`}><Icon name="mail" size={18} /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Vi hjelper alltid!" />
+</Base>
+
+<style>
+  .ohero { position: relative; overflow: hidden; padding: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .ohero :global(.ohero__iso) { position: absolute; width: min(820px, 75vw); right: -18vw; top: -22vw; color: var(--sky); }
+  .crumbs { position: relative; display: flex; gap: .5rem; font-size: .85rem; color: var(--muted); margin-bottom: 2rem; }
+  .crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--blue-700); }
+  .crumbs strong { color: var(--navy); font-weight: 500; }
+  .ohero .display { position: relative; }
+  .ohero__grid { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: end; margin-top: 2.5rem; }
+  .ohero__grid .lead { max-width: 44rem; margin: 0; }
+  .ohero__badge { width: 190px; height: auto; }
+
+  .duo { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; gap: 1rem; }
+  .duo figure { margin: 0; }
+  .duo__a { grid-row: span 2; aspect-ratio: 4 / 3.2; }
+  .duo__b { aspect-ratio: 16 / 10; }
+  .duo__card { position: relative; overflow: hidden; background: var(--navy); color: #fff; border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+  .duo :global(.duo__iso) { position: absolute; width: 260px; right: -80px; top: -80px; color: rgba(255,255,255,.07); animation: spin 70s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .duo__q { position: relative; margin: 0; font-weight: 900; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.05; text-transform: uppercase; letter-spacing: -.02em; }
+  .duo__card span { position: relative; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #9ed9f3; }
+
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .sec-head .link-arrow { justify-self: start; }
+  .sec-head__p { margin: 0; font-size: 1.05rem; }
+  .eyebrow :global(.iso) { width: 18px; height: 18px; }
+
+  .pillars__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .pillar { padding: 2rem; border-radius: var(--radius); border: 1px solid var(--line); transition: background .35s, border-color .35s, transform .35s var(--ease); }
+  .pillar__ic { width: 60px; height: 60px; border-radius: 16px; background: var(--sky); color: var(--blue-700); display: grid; place-items: center; margin-bottom: 2.5rem; transition: background .35s, color .35s; }
+  .pillar h3 { margin-bottom: .6rem; transition: color .35s; }
+  .pillar p { margin: 0; color: var(--muted); transition: color .35s; }
+  .pillar:hover { background: var(--navy); border-color: var(--navy); transform: translateY(-4px); }
+  .pillar:hover h3 { color: #fff; } .pillar:hover p { color: #b7d3e8; }
+  .pillar:hover .pillar__ic { background: var(--blue); color: #fff; }
+
+  .tl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
+  .tl::before { content: ''; position: absolute; left: 0; right: 0; top: 17px; height: 2px; background: linear-gradient(90deg, var(--navy), var(--blue)); }
+  .tl__item { position: relative; padding-top: 3.25rem; }
+  .tl__dot { position: absolute; top: 0; left: 0; width: 36px; height: 36px; padding: 4px; border-radius: 50%; background: var(--bg-soft); }
+  .tl__dot :global(.iso) { width: 100%; height: 100%; transition: transform .8s var(--ease); }
+  .tl__item:hover .tl__dot :global(.iso) { transform: rotate(240deg); }
+  .tl__year { display: block; font-weight: 900; font-size: clamp(2.6rem, 4.5vw, 3.8rem); letter-spacing: -.04em; line-height: 1; color: var(--navy); margin-bottom: .75rem; }
+  .tl__item:last-child .tl__year { color: var(--blue); }
+  .tl h3 { margin-bottom: .5rem; font-size: 1.15rem; }
+  .tl p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+  .group__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .group .h2 { margin-bottom: 1.5rem; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0; }
+  .nums div { padding: 1.75rem; border-radius: var(--radius); background: var(--bg-soft); display: flex; flex-direction: column; }
+  .nums div:nth-child(1) { background: var(--navy); } .nums div:nth-child(1) dd, .nums div:nth-child(1) dt { color: #fff; }
+  .nums div:nth-child(4) { background: var(--blue); } .nums div:nth-child(4) dd, .nums div:nth-child(4) dt { color: #fff; }
+  .nums dd { margin: 0; font-weight: 900; font-size: clamp(2.4rem, 4.6vw, 3.8rem); letter-spacing: -.04em; line-height: 1; color: var(--navy); }
+  .nums dt { margin-top: .5rem; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+  .leaders__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .leader { position: relative; background: #fff; border-radius: var(--radius); padding: 1.5rem 1rem 1.5rem; transition: transform .35s var(--ease), box-shadow .35s; }
+  .leader:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .leader__img { aspect-ratio: 1; margin: .5rem auto 1.4rem; width: 78%; border-radius: 50%; }
+  .leader__img img { transition: transform .7s var(--ease); }
+  .leader:hover .leader__img img { transform: scale(1.05); }
+  .leader h3 { font-size: 1.2rem; padding: 0 .5rem; }
+  .leader p { margin: .2rem 0 0; color: var(--muted); padding: 0 .5rem; }
+  .leader__links { position: absolute; right: 1.5rem; bottom: 1.5rem; display: flex; gap: .4rem; }
+  .leader__links a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--blue-700); transition: background .2s, color .2s; }
+  .leader__links a:hover { background: var(--blue); color: #fff; }
+
+  @media (max-width: 1000px) { .tl { grid-template-columns: 1fr 1fr; row-gap: 3rem; } .tl::before { display: none; } }
+  @media (max-width: 900px) {
+    .sec-head, .group__grid, .ohero__grid { grid-template-columns: 1fr; }
+    .ohero__badge { width: 150px; }
+    .duo { grid-template-columns: 1fr; } .duo__a { grid-row: auto; }
+    .pillars__grid, .leaders__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .tl { grid-template-columns: 1fr; } }
+</style>

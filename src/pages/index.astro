@@ -1,0 +1,451 @@
+---
+import Base from '../layouts/Base.astro';
+import Iso from '../components/Iso.astro';
+import Icon from '../components/Icon.astro';
+import Marquee from '../components/Marquee.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { contact, services, categories, team, news, inquiryTypes } from '../data/site';
+const catName = (slug: string) => categories.find((c) => c.slug === slug)?.name ?? '';
+---
+<Base title="Norva24 Kjelsberg Transport avd Melhus | Vi hjelper trønderne – alltid!">
+
+  <!-- HERO -->
+  <section class="hero">
+    <Iso mono class="hero__iso" />
+    <div class="container">
+      <nav class="crumbs reveal" aria-label="Brødsmuler">
+        <a aria-disabled="true">Norva24</a><span>/</span><a aria-disabled="true">Avdelinger</a><span>/</span><strong>Kjelsberg Transport avd Melhus</strong>
+      </nav>
+      <h1 class="display hero__title reveal" data-delay="1">Vi hjelper<br />trønderne<br /><span class="accent">– alltid!</span></h1>
+      <div class="hero__grid">
+        <div class="hero__copy reveal" data-delay="2">
+          <p class="lead">I 50 år har vi i Norva24 Kjelsberg Transport levert tjenester til fylkets innbyggere og bedrifter. Vi kjenner Trøndelags «undergrunn» som vår egen lomme, og hjelper deg raskt og effektivt.</p>
+          <div class="hero__btns">
+            <a href="#kontakt" class="btn btn--orange">Send forespørsel <Icon name="arrow" size={18} class="icon--move" /></a>
+            <a href={contact.phoneHref} class="btn btn--ghost"><Icon name="phone" size={18} />Ring {contact.phone}</a>
+          </div>
+          <div class="hero__trust">
+            <img src="/brand/kjelsberg-50ar.png" alt="Kjelsberg Transport 50 år – since 1975" width="575" height="420" />
+            <ul>
+              <li><Icon name="check" size={18} />Melhus og Fosen</li>
+              <li><Icon name="check" size={18} />Private, bedrifter og offentlige</li>
+              <li><Icon name="check" size={18} />Hele Norva24 i ryggen</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="hero__photo photo reveal" data-delay="3">
+          <img src="/images/tunnel-crew-1600.webp" srcset="/images/tunnel-crew-900.webp 900w, /images/tunnel-crew-1600.webp 1389w" sizes="(max-width: 900px) 100vw, 60vw" alt="To ansatte fra Norva24 Kjelsberg Transport foran spesialbiler i en tunnel" width="1389" height="923" fetchpriority="high" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <Marquee items={['Tømming av septik', 'Rørinspeksjon', 'Spyling av tette avløp', 'Feiing og utendørs rengjøring', 'Tømming av sandfang', 'Dustex støvbinding', 'Fett- og oljeutskillere']} />
+
+  <!-- SERVICES -->
+  <section class="section services" id="tjenester">
+    <div class="container">
+      <div class="sec-head">
+        <div class="reveal">
+          <p class="eyebrow"><Iso class="" />Aktuelle tjenester</p>
+          <h2 class="h2">Hva trenger<br />du hjelp med?</h2>
+        </div>
+        <div class="sec-head__side reveal" data-delay="1">
+          <p>Vi tømmer der det er fullt, åpner der det er tett eller spyler der det er skittent. Velg det som ligner mest på ditt behov – eller ring oss, så finner vi løsningen sammen.</p>
+          <a href="/tjenester" class="link-arrow">Alle tjenesteområder <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+      <ul class="svc-grid">
+        {services.map((s, i) => (
+          <li class="reveal" data-delay={String((i % 4) + 1)}>
+            <a href={`/tjenester#${s.category}`} class="svc">
+              <span class="svc__icon"><Icon name={s.icon} size={26} /></span>
+              <span class="svc__cat">{catName(s.category)}</span>
+              <span class="svc__name">{s.name}</span>
+              <span class="svc__note">{s.note}</span>
+              <span class="svc__go"><Icon name="arrow-up-right" size={20} /></span>
+            </a>
+          </li>
+        ))}
+        <li class="reveal" data-delay="4">
+          <a href={contact.phoneHref} class="svc svc--call">
+            <Iso mono class="svc__bgiso" />
+            <span class="svc__icon"><Icon name="phone" size={26} /></span>
+            <span class="svc__cat">Finner du det ikke?</span>
+            <span class="svc__name">Ring oss på {contact.mainLine}</span>
+            <span class="svc__note">Ingen jobb for liten, ingen jobb for stor – eller vanskelig.</span>
+            <span class="svc__go"><Icon name="arrow-up-right" size={20} /></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT / PEOPLE -->
+  <section class="section section--soft about">
+    <div class="container about__grid">
+      <figure class="about__photo photo reveal">
+        <img src="/images/tunnel-truck-1600.webp" srcset="/images/tunnel-truck-900.webp 900w, /images/tunnel-truck-1600.webp 1389w" sizes="(max-width: 900px) 100vw, 50vw" alt="Norva24-spesialbil spyler tunnelvegg" width="1389" height="923" loading="lazy" />
+      </figure>
+      <div class="about__copy reveal" data-delay="1">
+        <p class="eyebrow"><Iso />Siden 1975</p>
+        <h2 class="h2">Våre folk er raskt på plass</h2>
+        <p class="lead">Årlig inspiserer og spyler vi milevis med rør, tømmer flere tusen kubikk med fett, sand og septik – i tillegg til en rekke andre tjenester.</p>
+        <p>I ryggen har vi hele Norva24–teamet, med rundt 1400 ansatte, masse spesialkompetanse og 600 spesialbiler. Alt tilgjengelig for deg om du skulle trenge det. Ingen jobb for liten, ingen jobb for stor – eller vanskelig.</p>
+        <a href="/om-oss" class="btn btn--navy">Les mer om oss <Icon name="arrow" size={18} class="icon--move" /></a>
+      </div>
+    </div>
+    <div class="container">
+      <dl class="stats">
+        <div class="stat reveal"><dt>År i Trøndelag</dt><dd><span data-count="50">50</span></dd></div>
+        <div class="stat reveal" data-delay="1"><dt>Ansatte i Norva24</dt><dd>~<span data-count="1400">1 400</span></dd></div>
+        <div class="stat reveal" data-delay="2"><dt>Spesialbiler</dt><dd><span data-count="600">600</span></dd></div>
+        <div class="stat reveal" data-delay="3"><dt>Avdelinger i Trøndelag</dt><dd><span data-count="2">2</span><small>Melhus · Fosen</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="section how">
+    <div class="container">
+      <div class="sec-head">
+        <div class="reveal">
+          <p class="eyebrow"><Iso />Slik fungerer det</p>
+          <h2 class="h2">Fra tett til<br />ferdig</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n">01</span><h3 class="h3">Ta kontakt</h3><p>Ring vakttelefonen på {contact.phone} eller send en forespørsel. Fortell oss kort hva som har skjedd og hvor.</p></li>
+        <li class="step reveal" data-delay="1"><span class="step__n">02</span><h3 class="h3">Vi planlegger</h3><p>Vi finner riktig folk og riktig utstyr til jobben – fra spylebil og slamsuger til rørkamera.</p></li>
+        <li class="step reveal" data-delay="2"><span class="step__n">03</span><h3 class="h3">Vi er på plass</h3><p>Våre folk rykker ut og løser oppdraget raskt og effektivt – med sikkerhet og miljø i fokus.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <!-- TEAM -->
+  <section class="section team" id="kontaktpersoner">
+    <div class="container">
+      <div class="sec-head">
+        <div class="reveal">
+          <p class="eyebrow"><Iso />Kontaktpersoner</p>
+          <h2 class="h2">Folka bak<br />Kjelsberg</h2>
+        </div>
+        <div class="sec-head__side reveal" data-delay="1">
+          <p>Ta direkte kontakt med riktig person. Er du usikker, ring hovednummeret – så setter vi deg over.</p>
+          <div class="chips" role="tablist" aria-label="Filtrer kontaktpersoner" data-filter>
+            <button class="chip is-active" role="tab" aria-selected="true" data-f="alle">Alle</button>
+            <button class="chip" role="tab" aria-selected="false" data-f="ledelse">Ledelse</button>
+            <button class="chip" role="tab" aria-selected="false" data-f="drift">Drift</button>
+            <button class="chip" role="tab" aria-selected="false" data-f="salg">Salg</button>
+          </div>
+        </div>
+      </div>
+      <ul class="people">
+        {team.map((p, i) => (
+          <li class="person reveal" data-group={p.group} data-delay={String((i % 3) + 1)}>
+            <div class="person__img"><img src={`/images/team/${p.img}.webp`} alt={p.name} width="480" height="480" loading="lazy" /></div>
+            <div class="person__body">
+              <h3>{p.name}</h3>
+              <p class="person__role">{p.role}</p>
+              <div class="person__links">
+                <a href={`tel:${p.phone.replace(/\s/g, '')}`}><Icon name="phone" size={17} />{p.phone.replace('+47 ', '').replace('+ 47 ', '')}</a>
+                <a href={`mailto:${p.email}`} aria-label={`Send e-post til ${p.name}`}><Icon name="mail" size={17} />E-post</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section section--soft news">
+    <div class="container">
+      <div class="sec-head">
+        <div class="reveal">
+          <p class="eyebrow"><Iso />Aktuelt</p>
+          <h2 class="h2">Nytt fra oss</h2>
+        </div>
+      </div>
+      <div class="news__grid">
+        {news.map((n, i) => (
+          <a href={n.href} class="post reveal" data-delay={String(i + 1)}>
+            <div class="post__img photo"><img src={`/images/${n.img}.webp`} alt="" loading="lazy" /></div>
+            <span class="post__tag">{n.tag}</span>
+            <h3 class="post__title">{n.title}</h3>
+            <p>{n.text}</p>
+            <span class="link-arrow">Les mer <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+      <details class="notice reveal">
+        <summary>
+          <span class="notice__icon"><Icon name="info" size={22} /></span>
+          <span><strong>Informasjon om energitillegg</strong><small>Midlertidig tillegg på grunn av høye energi- og drivstoffpriser</small></span>
+          <Icon name="chevron" size={22} class="notice__chev" />
+        </summary>
+        <div class="notice__body">
+          <p>På grunn av en svært utfordrende verdenssituasjon har det vært en betydelig og vedvarende økning i energipriser, særlig knyttet til drivstoff og transport. Dette påvirker våre kostnader direkte.</p>
+          <p>For å sikre fortsatt stabil drift, høy leveringskvalitet og forutsigbarhet for våre kunder, har Norva24 derfor innført et midlertidig energitillegg. Tillegget er ment å dekke deler av de ekstra kostnadene som følger av den kraftige prisutviklingen på energi.</p>
+          <p>Vi følger situasjonen løpende og vil justere tiltaket dersom forutsetningene endrer seg. Vi takker for forståelsen og verdsetter samarbeidet med våre kunder.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="kontakt">
+    <Iso mono class="contact__iso" />
+    <div class="container contact__grid">
+      <div class="contact__info reveal">
+        <p class="eyebrow"><Iso />Kontakt oss</p>
+        <h2 class="h2">Hvordan kan vi hjelpe?</h2>
+        <p class="lead">Send oss en forespørsel, så tar vi kontakt. Haster det? Ring vakttelefonen.</p>
+        <ul class="info">
+          <li><span class="info__ic"><Icon name="phone" /></span><div><small>Telefon og vakttelefon</small><a href={contact.phoneHref}>{contact.phone}</a></div></li>
+          <li><span class="info__ic"><Icon name="mail" /></span><div><small>E-post</small><a href={`mailto:${contact.email}`}>{contact.email}</a></div></li>
+          <li><span class="info__ic"><Icon name="pin" /></span><div><small>Besøksadresse</small><span>{contact.address}, {contact.postal}</span></div></li>
+        </ul>
+        <div class="invoice">
+          <h3><Icon name="doc" size={20} />Fakturaadresse</h3>
+          <p>{contact.company} · Org.nr {contact.orgnr}<br />{contact.address}, {contact.postal}<br /><a href={`mailto:${contact.invoiceEmail}`}>{contact.invoiceEmail}</a></p>
+          <p class="invoice__note">Vi ønsker å motta faktura i EHF, da vi er Elma-registrert.</p>
+        </div>
+      </div>
+
+      <form class="form reveal" data-delay="1" data-form novalidate>
+        <fieldset class="form__set">
+          <legend>Henvendelsen gjelder <span aria-hidden="true">*</span></legend>
+          <div class="pills">
+            {inquiryTypes.map((t, i) => (
+              <label class="pill"><input type="radio" name="type" value={t} required checked={i === 5} /><span>{t}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="form__grid">
+          <label class="field"><span>Navn *</span><input name="navn" autocomplete="name" required /></label>
+          <label class="field"><span>Telefon *</span><input name="tlf" type="tel" autocomplete="tel" required /></label>
+          <label class="field"><span>Oppdragsadresse</span><input name="adresse" autocomplete="street-address" /></label>
+          <label class="field"><span>Leveransekommune</span><input name="kommune" placeholder="F.eks. Melhus" /></label>
+          <label class="field"><span>E-post *</span><input name="epost" type="email" autocomplete="email" required /></label>
+          <label class="field"><span>Fakturaadresse (e-post)</span><input name="faktura" type="email" /></label>
+          <label class="field field--full"><span>Melding</span><textarea name="melding" rows="4" placeholder="Beskriv kort hva som har skjedd"></textarea></label>
+        </div>
+        <label class="check"><input type="checkbox" name="mark" /><span>Ja, jeg samtykker til at Norva24 AS kan lagre mine kontaktopplysninger i forbindelse med markedsføring.</span></label>
+        <label class="check"><input type="checkbox" name="gdpr" required /><span>Ja, jeg samtykker til at Norva24 AS kan lagre opplysningene i skjemaet. Les vår <a aria-disabled="true">personvernerklæring</a>. *</span></label>
+        <div class="form__foot">
+          <button type="submit" class="btn btn--orange">Send forespørsel <Icon name="send" size={18} class="icon--move" /></button>
+          <p class="form__msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { position: relative; overflow: hidden; padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .hero :global(.hero__iso) { position: absolute; width: min(900px, 80vw); right: -18vw; top: -26vw; color: var(--sky); pointer-events: none; }
+  .crumbs { position: relative; display: flex; flex-wrap: wrap; gap: .5rem; font-size: .85rem; color: var(--muted); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .crumbs strong { color: var(--navy); font-weight: 500; }
+  .hero__title { position: relative; }
+  .hero__grid { position: relative; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  .hero__copy { padding-top: .5rem; }
+  .hero__btns { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 2.5rem; }
+  .hero__trust { display: flex; gap: 1.5rem; align-items: center; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .hero__trust img { width: 132px; height: auto; flex-shrink: 0; }
+  .hero__trust ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; font-weight: 500; color: var(--navy); font-size: .96rem; }
+  .hero__trust li { display: flex; gap: .5rem; align-items: center; }
+  .hero__trust li :global(.icon) { color: var(--blue); }
+  .hero__photo { margin: 0; aspect-ratio: 16 / 11; box-shadow: var(--shadow); }
+
+  /* SECTION HEAD */
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .sec-head__side { display: grid; gap: 1.1rem; justify-items: start; font-size: 1.05rem; }
+  .sec-head__side p { margin: 0; }
+  .eyebrow :global(.iso) { width: 18px; height: 18px; }
+
+  /* SERVICES */
+  .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .svc-grid > li { display: flex; }
+  .svc {
+    position: relative; overflow: hidden; flex: 1; display: flex; flex-direction: column; gap: .3rem; padding: 1.5rem; min-height: 236px;
+    border-radius: var(--radius); background: var(--bg-soft); border: 1px solid var(--line); text-decoration: none;
+    transition: background .35s var(--ease), border-color .35s, transform .35s var(--ease), box-shadow .35s;
+  }
+  .svc__icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--blue-700); margin-bottom: auto; transition: background .35s, color .35s, transform .4s var(--ease); }
+  .svc__cat { margin-top: 1.5rem; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-700); font-weight: 500; transition: color .35s; }
+  .svc__name { font-size: 1.22rem; font-weight: 700; color: var(--navy); line-height: 1.2; transition: color .35s; }
+  .svc__note { font-size: .92rem; color: var(--muted); transition: color .35s; }
+  .svc__go { position: absolute; top: 1.25rem; right: 1.25rem; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--navy); border: 1px solid var(--line); background: #fff; transition: transform .4s var(--ease), background .35s, color .35s, border-color .35s; }
+  .svc:hover { background: var(--navy); border-color: var(--navy); transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgba(0,50,93,.6); }
+  .svc:hover .svc__icon { background: var(--blue); color: #fff; transform: scale(1.06); }
+  .svc:hover .svc__name { color: #fff; } .svc:hover .svc__note { color: #b7d3e8; } .svc:hover .svc__cat { color: #7fd3f5; }
+  .svc:hover .svc__go { background: var(--orange); border-color: var(--orange); color: var(--navy-900); transform: rotate(45deg); }
+  .svc--call { background: var(--blue); border-color: var(--blue); }
+  .svc--call :global(.svc__bgiso) { position: absolute; width: 230px; right: -70px; bottom: -80px; color: rgba(255,255,255,.14); transition: transform 1.2s var(--ease); }
+  .svc--call:hover :global(.svc__bgiso) { transform: rotate(120deg); }
+  .svc--call .svc__icon { background: rgba(255,255,255,.18); color: #fff; }
+  .svc--call .svc__name { color: #fff; } .svc--call .svc__note { color: #e6f6fd; } .svc--call .svc__cat { color: var(--navy); }
+  .svc--call .svc__go { background: var(--orange); border-color: var(--orange); color: var(--navy-900); }
+
+  /* ABOUT */
+  .about__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .about__photo { margin: 0; aspect-ratio: 4 / 3.4; }
+  .about__copy .h2 { margin-bottom: 1.5rem; }
+  .about__copy .lead { margin-bottom: 1rem; }
+  .about__copy .btn { margin-top: 1rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(3rem, 6vw, 5rem) 0 0; border-top: 2px solid var(--navy); }
+  .stat { padding: 1.5rem 1.5rem 0 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .stat + .stat { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+  .stat dt { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-top: .4rem; }
+  .stat dd { margin: 0; font-weight: 900; font-size: clamp(2.6rem, 5.5vw, 4.6rem); letter-spacing: -.04em; line-height: 1; color: var(--navy); }
+  .stat dd small { display: block; font-size: .9rem; letter-spacing: 0; font-weight: 500; color: var(--blue-700); margin-top: .5rem; }
+
+  /* HOW */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: s; }
+  .step { position: relative; padding: 2rem 1.75rem 1.75rem; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; transition: border-color .3s, transform .35s var(--ease); }
+  .step::after { content: ''; position: absolute; left: 1.75rem; right: 1.75rem; top: 0; height: 3px; background: var(--blue); transform: scaleX(.18); transform-origin: left; transition: transform .5s var(--ease); }
+  .step:hover { border-color: var(--sky-2); transform: translateY(-3px); }
+  .step:hover::after { transform: scaleX(1); }
+  .step__n { display: block; font-weight: 900; font-size: 3.6rem; letter-spacing: -.04em; line-height: 1; color: var(--sky-2); margin-bottom: 1.5rem; transition: color .3s; }
+  .step:hover .step__n { color: var(--blue); }
+  .step h3 { margin-bottom: .6rem; }
+  .step p { margin: 0; color: var(--muted); }
+
+  /* TEAM */
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .5rem 1.05rem; font-weight: 500; font-size: .92rem; color: var(--navy); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .chip:hover { border-color: var(--navy); }
+  .chip.is-active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .person { display: grid; grid-template-columns: 112px 1fr; gap: 1.1rem; align-items: center; padding: 1rem; border-radius: var(--radius); background: var(--bg-soft); border: 1px solid transparent; transition: border-color .3s, background .3s, opacity .3s; }
+  .person[hidden] { display: none; }
+  .person:hover { background: #fff; border-color: var(--line); box-shadow: var(--shadow); }
+  .person__img { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--sky); }
+  .person__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .person:hover .person__img img { transform: scale(1.06); }
+  .person h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.2; }
+  .person__role { margin: .2rem 0 .7rem; color: var(--muted); font-size: .9rem; line-height: 1.35; }
+  .person__links { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .person__links a { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 500; color: var(--navy); text-decoration: none; padding: .35rem .7rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); transition: background .2s, color .2s, border-color .2s; }
+  .person__links a:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* NEWS */
+  .news__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .post { display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
+  .post__img { aspect-ratio: 16 / 11; margin-bottom: 1.1rem; }
+  .post__img img { transition: transform .8s var(--ease); }
+  .post:hover .post__img img { transform: scale(1.05); }
+  .post__tag { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-700); font-weight: 500; }
+  .post__title { font-size: 1.15rem; font-weight: 700; line-height: 1.25; margin: .4rem 0 .5rem; color: var(--navy); transition: color .2s; }
+  .post:hover .post__title { color: var(--blue-700); }
+  .post p { font-size: .93rem; color: var(--muted); margin-bottom: .8rem; }
+  .post .link-arrow { margin-top: auto; align-self: flex-start; }
+  .post:hover .link-arrow { background-size: 100% 2px; }
+  .notice { margin-top: clamp(3rem, 5vw, 4rem); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+  .notice summary { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.4rem; cursor: pointer; list-style: none; }
+  .notice summary::-webkit-details-marker { display: none; }
+  .notice summary strong { display: block; color: var(--navy); }
+  .notice summary small { display: block; color: var(--muted); font-size: .9rem; }
+  .notice__icon { width: 44px; height: 44px; border-radius: 12px; background: #fff4dd; color: #a86b00; display: grid; place-items: center; flex-shrink: 0; }
+  .notice :global(.notice__chev) { margin-left: auto; color: var(--navy); transition: transform .3s; flex-shrink: 0; }
+  .notice[open] :global(.notice__chev) { transform: rotate(180deg); }
+  .notice__body { padding: 0 1.4rem 1.2rem calc(1.4rem + 44px + 1rem); max-width: 60rem; }
+
+  /* CONTACT */
+  .contact { position: relative; overflow: hidden; }
+  .contact :global(.contact__iso) { position: absolute; width: 560px; left: -260px; bottom: -200px; color: var(--sky); pointer-events: none; }
+  .contact__grid { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .contact__info .h2 { margin-bottom: 1.25rem; }
+  .info { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; }
+  .info li { display: flex; gap: 1rem; align-items: center; }
+  .info__ic { width: 48px; height: 48px; border-radius: 50%; background: var(--sky); color: var(--blue-700); display: grid; place-items: center; flex-shrink: 0; }
+  .info small { display: block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .info a, .info span { color: var(--navy); font-weight: 700; font-size: 1.12rem; text-decoration: none; }
+  .info a:hover { color: var(--blue-700); }
+  .invoice { padding: 1.4rem; border-radius: var(--radius); background: var(--bg-soft); font-size: .95rem; }
+  .invoice h3 { display: flex; gap: .5rem; align-items: center; font-size: 1rem; margin-bottom: .6rem; }
+  .invoice a { color: var(--blue-700); }
+  .invoice__note { margin: 0; color: var(--muted); font-size: .88rem; }
+
+  .form { background: #fff; border-radius: calc(var(--radius) + 6px); padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 40px 80px -40px rgba(0,50,93,.35), 0 0 0 1px var(--line); }
+  .form__set { border: 0; padding: 0; margin: 0 0 1.5rem; }
+  .form__set legend { font-weight: 700; color: var(--navy); margin-bottom: .8rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill span { display: inline-block; padding: .5rem .95rem; border-radius: 999px; border: 1px solid var(--line); font-size: .9rem; font-weight: 500; color: var(--navy); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .pill:hover span { border-color: var(--blue); }
+  .pill input:checked + span { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .pill input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { display: grid; gap: .35rem; }
+  .field--full { grid-column: 1 / -1; }
+  .field span { font-size: .86rem; font-weight: 500; color: var(--navy); }
+  .field input, .field textarea { width: 100%; border: 1px solid #cdd8e1; border-radius: 12px; padding: .85rem 1rem; background: var(--bg-soft); transition: border-color .2s, background .2s, box-shadow .2s; }
+  .field input:hover, .field textarea:hover { border-color: #9fb3c3; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(0,157,221,.15); }
+  .field.is-error input { border-color: #d6453d; background: #fff6f5; }
+  .check { display: flex; gap: .7rem; align-items: flex-start; font-size: .88rem; color: var(--muted); margin-top: 1rem; cursor: pointer; }
+  .check input { width: 20px; height: 20px; accent-color: var(--blue); flex-shrink: 0; margin-top: 1px; }
+  .check a { color: var(--blue-700); }
+  .check.is-error span { color: #d6453d; }
+  .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+  .form__msg { margin: 0; font-weight: 500; color: var(--navy); }
+  .form__msg.is-ok { color: #16804a; } .form__msg.is-err { color: #d6453d; }
+
+  @media (max-width: 1100px) {
+    .svc-grid { grid-template-columns: repeat(3, 1fr); }
+    .people { grid-template-columns: repeat(2, 1fr); }
+    .news__grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; }
+  }
+  @media (max-width: 900px) {
+    .hero__grid, .about__grid, .contact__grid, .sec-head { grid-template-columns: 1fr; }
+    .hero__photo { margin-top: 0; order: -1; }
+    .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .svc-grid, .people, .news__grid, .form__grid { grid-template-columns: 1fr; }
+    .svc { min-height: 0; display: grid; grid-template-columns: 48px 1fr; column-gap: 1rem; row-gap: .15rem; padding: 1.1rem 3.6rem 1.1rem 1.1rem; }
+    .svc__icon { grid-row: span 3; width: 48px; height: 48px; margin: 0; }
+    .svc__cat { margin-top: 0; }
+    .svc__name { font-size: 1.08rem; }
+    .svc__go { top: 50%; right: 1rem; width: 34px; height: 34px; transform: translateY(-50%); }
+    .svc:hover .svc__go { transform: translateY(-50%) rotate(45deg); }
+    .hero__trust { flex-direction: column; align-items: flex-start; }
+    .notice__body { padding-left: 1.4rem; }
+    .person { grid-template-columns: 88px 1fr; }
+  }
+</style>
+
+<script>
+  const wrap = document.querySelector('[data-filter]');
+  wrap?.querySelectorAll<HTMLButtonElement>('.chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      wrap.querySelectorAll('.chip').forEach((c) => { c.classList.remove('is-active'); c.setAttribute('aria-selected', 'false'); });
+      chip.classList.add('is-active'); chip.setAttribute('aria-selected', 'true');
+      const f = chip.dataset.f;
+      document.querySelectorAll<HTMLElement>('.person').forEach((p) => { p.hidden = f !== 'alle' && p.dataset.group !== f; });
+    });
+  });
+
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = form.querySelector<HTMLElement>('.form__msg')!;
+    let ok = true;
+    form.querySelectorAll<HTMLInputElement>('input[required]').forEach((i) => {
+      const wrapEl = i.closest('.field, .check');
+      const valid = i.type === 'checkbox' ? i.checked : i.type === 'radio' ? true : i.checkValidity() && i.value.trim() !== '';
+      wrapEl?.classList.toggle('is-error', !valid); if (!valid) ok = false;
+    });
+    msg.className = 'form__msg ' + (ok ? 'is-ok' : 'is-err');
+    msg.textContent = ok ? 'Takk! Vi har mottatt forespørselen og tar kontakt så snart som mulig.' : 'Fyll inn feltene som er markert.';
+    if (ok) form.reset();
+  });
+</script>

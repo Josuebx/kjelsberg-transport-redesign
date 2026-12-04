@@ -1,0 +1,21 @@
+---
+import Iso from './Iso.astro';
+interface Props { items: string[]; tone?: 'blue' | 'navy' }
+const { items, tone = 'blue' } = Astro.props;
+const loop = [...items, ...items];
+---
+<div class:list={['marquee', `marquee--${tone}`]} aria-hidden="true">
+  <div class="marquee__track">
+    {loop.map((t) => (<span class="marquee__item">{t}<Iso mono class="marquee__iso" /></span>))}
+  </div>
+</div>
+<style>
+  .marquee { overflow: hidden; padding: 1.1rem 0; }
+  .marquee--blue { background: var(--blue); color: #fff; }
+  .marquee--navy { background: var(--navy); color: #fff; }
+  .marquee__track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee__item { display: inline-flex; align-items: center; gap: 1.6rem; padding-right: 1.6rem; font-weight: 900; font-size: clamp(1.3rem, 2.6vw, 2.2rem); text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
+  .marquee :global(.marquee__iso) { width: .9em; height: .9em; color: rgba(255,255,255,.55); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+</style>

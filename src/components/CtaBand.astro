@@ -1,0 +1,42 @@
+---
+import Iso from './Iso.astro';
+import Icon from './Icon.astro';
+import { contact } from '../data/site';
+interface Props { title?: string; text?: string }
+const { title = 'Tett, fullt eller skittent?', text = 'Våre folk er raskt på plass når du trenger oss. Ring vakttelefonen eller send oss en forespørsel – så tar vi det derfra.' } = Astro.props;
+---
+<section class="akutt">
+  <div class="akutt__iso-wrap" aria-hidden="true"><Iso class="akutt__iso" /></div>
+  <div class="container akutt__in">
+    <div class="akutt__copy reveal">
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Vakttelefon</p>
+      <h2 class="h2">{title}</h2>
+      <p class="akutt__text">{text}</p>
+    </div>
+    <div class="akutt__action reveal" data-delay="1">
+      <span class="akutt__label">Ring oss på</span>
+      <a href={contact.phoneHref} class="akutt__phone">{contact.mainLine}</a>
+      <div class="akutt__btns">
+        <a href={contact.phoneHref} class="btn btn--orange"><Icon name="phone" size={18} />Ring nå</a>
+        <a href="/#kontakt" class="btn btn--ghost-light">Send forespørsel <Icon name="arrow" size={18} class="icon--move" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .akutt { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+  .akutt__iso-wrap { position: absolute; right: -12vw; top: 50%; width: min(760px, 70vw); aspect-ratio: 1; transform: translateY(-50%); opacity: .16; }
+  .akutt :global(.akutt__iso) { width: 100%; height: 100%; animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .akutt__in { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: end; }
+  .akutt h2 { color: #fff; }
+  .akutt__text { color: #c4dcee; font-size: 1.12rem; max-width: 34rem; margin-top: 1.5rem; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 0 rgba(251,180,49,.7); animation: ring 2s infinite; }
+  @keyframes ring { 70% { box-shadow: 0 0 0 12px rgba(251,180,49,0); } 100% { box-shadow: 0 0 0 0 rgba(251,180,49,0); } }
+  .akutt__action { display: flex; flex-direction: column; align-items: flex-start; }
+  .akutt__label { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; color: #9ed9f3; }
+  .akutt__phone { font-weight: 900; font-size: clamp(3.2rem, 8vw, 7rem); letter-spacing: -.04em; line-height: 1; color: var(--orange); text-decoration: none; margin: .35rem 0 1.75rem; transition: color .25s; white-space: nowrap; }
+  .akutt__phone:hover { color: #fff; }
+  .akutt__btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+  @media (max-width: 900px) { .akutt__in { grid-template-columns: 1fr; } .akutt__iso-wrap { right: -40vw; width: 110vw; } }
+</style>

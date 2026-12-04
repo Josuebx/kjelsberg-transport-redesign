@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+import Iso from './Iso.astro';
+import Icon from './Icon.astro';
+import { categories, contact, departments } from '../data/site';
+const norva = ['Administrasjon Norge', 'Bærekraft', 'KHMS', 'Ledige stillinger', 'Leveringsbetingelser', 'Min tank', 'Norva24 søker nye selskaper', 'Personvernerklæring', 'Presse', 'Universell utforming', 'Åpenhetsloven'];
+---
+<footer class="footer">
+  <Iso mono class="footer__iso" />
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo inverted class="footer__logo" />
+        <p class="footer__claim">Vi hjelper<br />trønderne<br /><span>– alltid!</span></p>
+        <div class="footer__contact">
+          <a href={contact.phoneHref}><Icon name="phone" size={18} />{contact.phone}<small>Vakttelefon</small></a>
+          <a href={`mailto:${contact.email}`}><Icon name="mail" size={18} />{contact.email}</a>
+          <span><Icon name="pin" size={18} />{contact.address}, {contact.postal}</span>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h3>Tjenester</h3>
+        <ul>{categories.map((c) => <li><a href={`/tjenester#${c.slug}`}>{c.name}</a></li>)}</ul>
+      </div>
+      <div class="footer__col">
+        <h3>Norva24</h3>
+        <ul>{norva.map((n) => <li><a aria-disabled="true">{n}</a></li>)}</ul>
+      </div>
+      <div class="footer__col footer__col--wide">
+        <h3>Norge</h3>
+        <ul class="cols">{departments.map((d) => <li><a aria-disabled="true" class:list={{ 'is-here': d === 'Norva24 Kjelsberg' }}>{d}</a></li>)}</ul>
+        <div class="footer__row">
+          <div><h3>Land</h3><ul><li><a href="https://norva24.dk/" rel="noopener">Norva24 Danmark</a></li><li><a href="https://norva24.se/" rel="noopener">Norva24 Sverige</a></li><li><a href="https://norva24.de/" rel="noopener">Norva24 Tyskland</a></li></ul></div>
+          <div><h3>Konsern</h3><ul><li><a href="https://norva24group.com/" rel="noopener">Norva24 Group</a></li><li><a href="https://www.facebook.com/norva24/" rel="noopener">Facebook</a></li><li><a href="https://www.linkedin.com/company/norva24/" rel="noopener">LinkedIn</a></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>Copyright Norva 24 AS © 2026 · Org.nr: 914 881 463</span>
+      <span>{contact.company} · Org.nr {contact.orgnr}</span>
+      <span>Norva24.no bruker cookies for å gjøre nettsidene bedre.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; overflow: hidden; background: var(--navy-900); color: #a9c1d6; padding: clamp(4rem, 7vw, 6rem) 0 2rem; font-size: .95rem; }
+  .footer :global(.footer__iso) { position: absolute; width: 620px; right: -180px; top: -160px; color: rgba(255,255,255,.035); pointer-events: none; }
+  .footer__top { position: relative; display: grid; grid-template-columns: 1.3fr .8fr .9fr 1.6fr; gap: 3rem; }
+  .footer :global(.footer__logo) { height: 52px; width: auto; }
+  .footer__claim { margin: 1.5rem 0 1.75rem; color: #fff; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; font-size: 1.9rem; line-height: .95; }
+  .footer__claim span { color: var(--blue); }
+  .footer__contact { display: grid; gap: .65rem; }
+  .footer__contact a, .footer__contact span { display: inline-flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; }
+  .footer__contact a:hover { color: var(--orange); }
+  .footer__contact small { color: #7fa0bb; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; margin-left: .3rem; }
+  .footer h3 { color: #fff; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; margin-bottom: 1rem; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  .footer ul.cols { display: block; columns: 2; column-gap: 1.5rem; }
+  .footer ul.cols li { margin-bottom: .45rem; break-inside: avoid; }
+  .footer li a { color: #a9c1d6; text-decoration: none; transition: color .2s; }
+  .footer li a[href]:hover { color: #fff; }
+  .footer li a.is-here { color: var(--blue); font-weight: 700; }
+  .footer__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .footer__bottom { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .82rem; color: #7fa0bb; }
+  @media (max-width: 1080px) { .footer__top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .footer__top { grid-template-columns: 1fr; gap: 2.5rem; } .footer ul.cols { columns: 1; } }
+</style>

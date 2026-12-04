@@ -1,0 +1,246 @@
+---
+import Logo from './Logo.astro';
+import Iso from './Iso.astro';
+import Icon from './Icon.astro';
+import { categories, contact, departments } from '../data/site';
+interface Props { current?: 'home' | 'tjenester' | 'om-oss' }
+const { current = 'home' } = Astro.props;
+const langs = [
+  { code: 'NO', label: 'Norsk', href: 'https://norva24.no/', active: true },
+  { code: 'DK', label: 'Dansk', href: 'https://norva24.dk/' },
+  { code: 'SE', label: 'Svenska', href: 'https://norva24.se/' },
+  { code: 'DE', label: 'Deutsch', href: 'https://norva24.de/' },
+];
+---
+<div class="topbar">
+  <div class="container topbar__in">
+    <div class="topbar__info">
+      <a href={contact.phoneHref} class="topbar__link topbar__urgent"><span class="pulse" aria-hidden="true"></span>Vakttelefon <strong>{contact.phone}</strong></a>
+      <a href={`mailto:${contact.email}`} class="topbar__link hide-sm"><Icon name="mail" size={16} />{contact.email}</a>
+      <span class="topbar__link hide-md"><Icon name="pin" size={16} />{contact.address}, {contact.postal}</span>
+    </div>
+    <div class="lang">
+      <Icon name="globe" size={16} />
+      {langs.map((l) => (
+        <a href={l.href} class:list={['lang__item', { 'is-active': l.active }]} title={l.label} aria-current={l.active ? 'true' : undefined} target={l.active ? undefined : '_blank'} rel="noopener">{l.code}</a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<header class="header" data-header>
+  <div class="container header__in">
+    <a href="/" class="header__logo" aria-label="Til forsiden"><Logo /></a>
+
+    <nav class="nav" aria-label="Hovedmeny">
+      <ul class="nav__list">
+        <li class="nav__item has-drop" data-drop>
+          <div class="nav__row">
+            <a href="/tjenester" class:list={['nav__link', { 'is-current': current === 'tjenester' }]}>Tjenester</a>
+            <button class="nav__toggle" aria-expanded="false" aria-controls="drop-tjenester" aria-label="Vis tjenester"><Icon name="chevron" size={16} /></button>
+          </div>
+          <div class="drop drop--mega" id="drop-tjenester">
+            <div class="drop__grid">
+              {categories.map((c) => (
+                <a href={`/tjenester#${c.slug}`} class="drop__card">
+                  <span class="drop__icon"><Icon name={c.icon} size={22} /></span>
+                  <span><strong>{c.name}</strong><small>{c.short}</small></span>
+                </a>
+              ))}
+            </div>
+            <aside class="drop__aside">
+              <Iso mono class="drop__iso" />
+              <p class="drop__kicker">Usikker på hva du trenger?</p>
+              <p class="drop__big">Ring oss – vi finner løsningen sammen med deg.</p>
+              <a href={contact.phoneHref} class="btn btn--orange btn--sm"><Icon name="phone" size={18} />{contact.phone}</a>
+              <a href="/tjenester" class="drop__all">Se alle tjenester <Icon name="arrow" size={16} /></a>
+            </aside>
+          </div>
+        </li>
+        <li class="nav__item">
+          <a href="/om-oss" class:list={['nav__link', { 'is-current': current === 'om-oss' }]}>Om oss</a>
+        </li>
+        <li class="nav__item has-drop" data-drop>
+          <div class="nav__row">
+            <a class="nav__link" role="link" aria-disabled="true">Våre avdelinger</a>
+            <button class="nav__toggle" aria-expanded="false" aria-controls="drop-avd" aria-label="Vis avdelinger"><Icon name="chevron" size={16} /></button>
+          </div>
+          <div class="drop drop--list" id="drop-avd">
+            <p class="drop__label">Norva24 i Norge</p>
+            <ul class="drop__cols">
+              {departments.map((d) => (
+                d === 'Norva24 Kjelsberg'
+                  ? <li><a href="/" class="drop__dept is-here">{d}<span>Du er her</span></a></li>
+                  : <li><a class="drop__dept" aria-disabled="true">{d}</a></li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header__cta">
+      <a href="/#kontakt" class="btn btn--blue btn--sm header__contact">Kontakt oss</a>
+      <button class="burger" aria-label="Åpne meny" aria-expanded="false" aria-controls="mnav" data-burger>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile navigation -->
+<div class="mnav" id="mnav" data-mnav hidden>
+  <div class="mnav__in container">
+    <details class="mnav__group">
+      <summary>Tjenester <Icon name="chevron" size={20} /></summary>
+      <ul>
+        <li><a href="/tjenester"><strong>Alle tjenester</strong></a></li>
+        {categories.map((c) => <li><a href={`/tjenester#${c.slug}`}><Icon name={c.icon} size={20} />{c.name}</a></li>)}
+      </ul>
+    </details>
+    <a class="mnav__link" href="/om-oss">Om oss</a>
+    <details class="mnav__group">
+      <summary>Våre avdelinger <Icon name="chevron" size={20} /></summary>
+      <ul class="mnav__depts">
+        {departments.map((d) => <li><a aria-disabled="true" class:list={{ 'is-here': d === 'Norva24 Kjelsberg' }} href={d === 'Norva24 Kjelsberg' ? '/' : undefined}>{d}</a></li>)}
+      </ul>
+    </details>
+    <div class="mnav__cta">
+      <a href={contact.phoneHref} class="btn btn--orange"><Icon name="phone" size={18} />Ring {contact.phone}</a>
+      <a href="/#kontakt" class="btn btn--ghost-light" data-close>Send forespørsel</a>
+    </div>
+    <Iso mono class="mnav__iso" />
+  </div>
+</div>
+
+<style>
+  .topbar { background: var(--navy); color: #cfe3f2; font-size: .84rem; }
+  .topbar__in { display: flex; justify-content: space-between; align-items: center; min-height: 40px; gap: 1rem; }
+  .topbar__info { display: flex; gap: 1.6rem; align-items: center; }
+  .topbar__link { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; color: inherit; transition: color .2s; }
+  a.topbar__link:hover { color: #fff; }
+  .topbar__urgent { color: #fff; }
+  .topbar__urgent strong { color: var(--orange); font-weight: 700; letter-spacing: .02em; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); position: relative; }
+  .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--orange); animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
+  .lang { display: flex; align-items: center; gap: .15rem; }
+  .lang > .icon { margin-right: .35rem; opacity: .7; }
+  .lang__item { text-decoration: none; padding: .2rem .45rem; border-radius: 6px; font-weight: 500; letter-spacing: .06em; font-size: .76rem; color: #a9c6dc; transition: background .2s, color .2s; }
+  .lang__item:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .lang__item.is-active { color: var(--navy); background: #fff; }
+
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+  .header.is-scrolled { border-color: var(--line); box-shadow: 0 8px 24px -18px rgba(0,50,93,.35); }
+  .header__in { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 2rem; }
+  .header__logo { display: block; flex-shrink: 0; }
+  .header__logo :global(.logo) { height: 48px; width: auto; transition: transform .3s var(--ease); }
+  .header__logo:hover :global(.logo) { transform: scale(1.02); }
+  .header__cta { display: flex; align-items: center; gap: .75rem; }
+
+  .nav { margin-right: auto; margin-left: 1.5rem; }
+  .nav__list { list-style: none; display: flex; gap: .5rem; margin: 0; padding: 0; }
+  .nav__item { position: relative; }
+  .nav__row { display: flex; align-items: center; }
+  .nav__link {
+    position: relative; display: inline-flex; align-items: center; height: var(--header-h); padding: 0 .7rem; text-decoration: none;
+    font-weight: 500; font-size: 1rem; color: var(--navy); cursor: pointer;
+  }
+  .nav__link[aria-disabled] { cursor: default; }
+  .nav__link::after {
+    content: ''; position: absolute; left: .7rem; right: .7rem; bottom: 22px; height: 2px; background: var(--blue);
+    transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+  }
+  .nav__item:hover .nav__link::after, .nav__link.is-current::after, .nav__item.is-open .nav__link::after { transform: scaleX(1); }
+  .nav__link.is-current { color: var(--blue-700); }
+  .nav__toggle { border: 0; background: none; padding: .35rem; margin-left: -.5rem; color: var(--navy); cursor: pointer; border-radius: 6px; display: grid; place-items: center; }
+  .nav__toggle :global(.icon) { transition: transform .3s var(--ease); }
+  .nav__item:hover .nav__toggle :global(.icon), .nav__item.is-open .nav__toggle :global(.icon) { transform: rotate(180deg); }
+
+  .drop {
+    position: absolute; top: calc(100% - 6px); left: -1rem; background: #fff; border-radius: var(--radius); box-shadow: 0 30px 60px -20px rgba(0,26,51,.35), 0 0 0 1px var(--line);
+    opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+  }
+  .drop::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  .nav__item:hover .drop, .nav__item:focus-within .drop, .nav__item.is-open .drop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .drop--mega { width: min(860px, 80vw); display: grid; grid-template-columns: 1fr 260px; padding: .75rem; gap: .75rem; }
+  .drop__grid { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; }
+  .drop__card { display: flex; gap: .9rem; align-items: flex-start; padding: .95rem; border-radius: 12px; text-decoration: none; transition: background .2s; }
+  .drop__card strong { display: block; color: var(--navy); font-weight: 700; font-size: 1rem; transition: color .2s; }
+  .drop__card small { display: block; color: var(--muted); font-size: .86rem; line-height: 1.4; margin-top: .15rem; }
+  .drop__icon { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--sky); color: var(--blue-700); display: grid; place-items: center; transition: background .25s, color .25s, transform .3s var(--ease); }
+  .drop__card:hover { background: var(--bg-soft); }
+  .drop__card:hover strong { color: var(--blue-700); }
+  .drop__card:hover .drop__icon { background: var(--blue); color: #fff; transform: rotate(-6deg); }
+  .drop__aside { position: relative; overflow: hidden; background: var(--navy); color: #fff; border-radius: 12px; padding: 1.4rem; display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
+  .drop__aside :global(.drop__iso) { position: absolute; width: 220px; right: -70px; bottom: -70px; color: rgba(255,255,255,.07); }
+  .drop__kicker { margin: 0; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #9ed9f3; font-weight: 500; }
+  .drop__big { font-size: 1.25rem; font-weight: 700; line-height: 1.2; margin: 0 0 .9rem; }
+  .drop__all { margin-top: auto; padding-top: 1rem; color: #fff; font-size: .9rem; font-weight: 500; display: inline-flex; gap: .4rem; align-items: center; text-decoration: none; opacity: .85; }
+  .drop__all:hover { opacity: 1; }
+  .drop--list { width: 520px; padding: 1.25rem 1.25rem 1rem; }
+  .drop__label { margin: 0 0 .6rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .drop__cols { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1rem; }
+  .drop__dept { display: flex; justify-content: space-between; align-items: center; padding: .45rem .6rem; border-radius: 8px; color: var(--text); font-size: .93rem; text-decoration: none; cursor: default; break-inside: avoid; }
+  .drop__dept.is-here { cursor: pointer; background: var(--sky); color: var(--navy); font-weight: 700; }
+  .drop__dept.is-here span { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--blue-700); font-weight: 500; }
+
+  .burger { display: none; width: 48px; height: 48px; border-radius: 12px; border: 0; background: var(--navy); cursor: pointer; padding: 0 13px; flex-direction: column; justify-content: center; gap: 5px; }
+  .burger span { display: block; height: 2px; background: #fff; border-radius: 2px; transition: transform .3s var(--ease), opacity .2s; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mnav { position: fixed; inset: var(--header-h) 0 0 0; z-index: 49; background: var(--navy); color: #fff; overflow: auto; }
+  .mnav[hidden] { display: none; }
+  .mnav__in { position: relative; padding-top: 1.5rem; padding-bottom: 7rem; min-height: 100%; }
+  .mnav__group summary, .mnav__link { display: flex; justify-content: space-between; align-items: center; list-style: none; cursor: pointer; font-size: 2rem; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,.14); text-decoration: none; color: #fff; }
+  .mnav__group summary::-webkit-details-marker { display: none; }
+  .mnav__group summary :global(.icon) { transition: transform .3s; }
+  .mnav__group[open] summary :global(.icon) { transform: rotate(180deg); }
+  .mnav__group ul { list-style: none; padding: .5rem 0 1rem; margin: 0; }
+  .mnav__group li a { display: flex; gap: .75rem; align-items: center; padding: .6rem 0; color: #cfe3f2; text-decoration: none; font-size: 1.1rem; }
+  .mnav__group li a[href]:hover { color: #fff; }
+  .mnav__depts li a { font-size: .98rem !important; padding: .35rem 0 !important; }
+  .mnav__depts .is-here { color: var(--orange) !important; font-weight: 700; }
+  .mnav__cta { display: grid; gap: .75rem; margin-top: 2rem; position: relative; z-index: 1; }
+  .mnav :global(.mnav__iso) { position: absolute; right: -30%; bottom: -10%; width: 90%; max-width: 420px; color: rgba(255,255,255,.05); pointer-events: none; }
+
+  @media (max-width: 1080px) { .hide-md { display: none; } }
+  @media (max-width: 960px) {
+    .nav, .header__contact { display: none; }
+    .burger { display: flex; }
+    .header__logo :global(.logo) { height: 40px; }
+  }
+  @media (max-width: 640px) { .hide-sm { display: none; } :root { --header-h: 68px; } .lang > .icon { display: none; } }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  document.querySelectorAll<HTMLElement>('[data-drop]').forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('.nav__toggle');
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !item.classList.contains('is-open');
+      document.querySelectorAll('[data-drop].is-open').forEach((o) => { o.classList.remove('is-open'); o.querySelector('.nav__toggle')?.setAttribute('aria-expanded', 'false'); });
+      item.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open));
+    });
+    item.addEventListener('mouseleave', () => { item.classList.remove('is-open'); btn?.setAttribute('aria-expanded', 'false'); });
+  });
+  document.addEventListener('click', () => document.querySelectorAll('[data-drop].is-open').forEach((o) => o.classList.remove('is-open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('[data-drop].is-open').forEach((o) => o.classList.remove('is-open')); });
+
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const mnav = document.querySelector<HTMLElement>('[data-mnav]');
+  const setMenu = (open: boolean) => {
+    if (!burger || !mnav) return;
+    burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
+    if (open && header) mnav.style.top = header.getBoundingClientRect().bottom + 'px';
+    mnav.hidden = !open; document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  mnav?.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+</script>

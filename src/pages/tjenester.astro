@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import Iso from '../components/Iso.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { categories, services, contact } from '../data/site';
+---
+<Base title="Våre tjenester | Norva24 Kjelsberg Transport" current="tjenester" description="Tømming, spyling, rørtjenester, farlig avfall, havbruk og industritjenester fra Norva24 Kjelsberg Transport i Trøndelag.">
+  <section class="phero">
+    <Iso mono class="phero__iso" />
+    <div class="container">
+      <nav class="crumbs reveal" aria-label="Brødsmuler"><a href="/">Kjelsberg Transport</a><span>/</span><strong>Tjenester</strong></nav>
+      <div class="phero__grid">
+        <h1 class="display phero__title reveal" data-delay="1">Full tank, tette rør eller <span class="accent">skitten vegg?</span></h1>
+        <div class="phero__side reveal" data-delay="2">
+          <p class="lead">Vi kontrollerer, vedlikeholder og rydder opp. Vi tømmer der det er fullt, åpner der det er tett eller spyler der det er skittent.</p>
+          <p class="phero__claim">Du kan stole på oss – vi hjelper alltid!</p>
+          <a href="/#kontakt" class="btn btn--orange">Send forespørsel <Icon name="arrow" size={18} class="icon--move" /></a>
+        </div>
+      </div>
+      <figure class="phero__photo photo reveal" data-delay="3">
+        <img src="/images/tjenester-1600.webp" srcset="/images/tjenester-900.webp 900w, /images/tjenester-1600.webp 1600w" sizes="100vw" alt="Norva24-ansatte med spesialbil på oppdrag" width="1600" height="900" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Tjenesteområder" data-tabs>
+    <div class="container tabs__in">
+      {categories.map((c, i) => (
+        <a href={`#${c.slug}`} class="tab" data-tab={c.slug}><span class="tab__n">{String(i + 1).padStart(2, '0')}</span><Icon name={c.icon} size={20} />{c.name}</a>
+      ))}
+    </div>
+  </nav>
+
+  <div class="cats">
+    {categories.map((c, i) => {
+      const list = services.filter((s) => s.category === c.slug);
+      return (
+        <section class:list={['cat', { 'cat--flip': i % 2 === 1 }]} id={c.slug} data-cat>
+          <div class="container cat__grid">
+            <figure class="cat__photo photo reveal">
+              <img src={`/images/${c.image}-900.webp`} alt={c.name} loading="lazy" />
+            </figure>
+            <div class="cat__copy reveal" data-delay="1">
+              <div class="cat__head">
+                <span class="cat__n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="cat__icon"><Icon name={c.icon} size={28} /></span>
+              </div>
+              <h2 class="h2">{c.name}</h2>
+              <p class="lead">{c.text}</p>
+              {list.length > 0 ? (
+                <>
+                  <p class="cat__label">Dette gjør vi i Trøndelag</p>
+                  <ul class="cat__list">
+                    {list.map((s) => (<li><span><Icon name={s.icon} size={20} /></span><div><strong>{s.name}</strong><small>{s.note}</small></div></li>))}
+                  </ul>
+                </>
+              ) : (
+                <p class="cat__empty"><Icon name="info" size={20} />Ta kontakt, så setter vi sammen en løsning tilpasset ditt anlegg – med hele Norva24 i ryggen.</p>
+              )}
+              <div class="cat__btns">
+                <a href="/#kontakt" class="btn btn--navy btn--sm">Bestill {c.name.toLowerCase()} <Icon name="arrow" size={16} class="icon--move" /></a>
+                <a href={contact.phoneHref} class="btn btn--ghost btn--sm"><Icon name="phone" size={16} />{contact.phone}</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <CtaBand title="Ingen jobb for liten" text="Ingen jobb for stor – eller vanskelig. Fortell oss hva du trenger, så finner vi riktig folk og riktig utstyr." />
+</Base>
+
+<style>
+  .phero { position: relative; overflow: hidden; padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 5vw, 4rem); }
+  .phero :global(.phero__iso) { position: absolute; width: min(760px, 62vw); right: -24vw; top: -30vw; color: var(--sky); }
+  .crumbs { position: relative; display: flex; gap: .5rem; font-size: .85rem; color: var(--muted); margin-bottom: 2rem; }
+  .crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--blue-700); }
+  .crumbs strong { color: var(--navy); font-weight: 500; }
+  .phero__grid { position: relative; display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: end; }
+  .phero__title { font-size: clamp(2.8rem, 7vw, 6.4rem); }
+  .phero__side { padding-bottom: .5rem; }
+  .phero__claim { font-weight: 700; color: var(--navy); margin-bottom: 1.5rem; }
+  .phero__photo { position: relative; margin: clamp(2.5rem, 5vw, 4rem) 0 0; aspect-ratio: 21 / 8; }
+
+  .tabs { position: sticky; top: var(--header-h); z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-block: 1px solid var(--line); }
+  .tabs__in { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
+  .tabs__in::-webkit-scrollbar { display: none; }
+  .tab { position: relative; display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; padding: 1.05rem .9rem; text-decoration: none; font-weight: 500; color: var(--muted); transition: color .2s; }
+  .tab__n { font-size: .72rem; font-weight: 700; color: var(--sky-2); transition: color .2s; }
+  .tab::after { content: ''; position: absolute; left: .9rem; right: .9rem; bottom: -1px; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .tab:hover { color: var(--navy); }
+  .tab.is-active { color: var(--navy); }
+  .tab.is-active .tab__n, .tab:hover .tab__n { color: var(--blue); }
+  .tab.is-active::after, .tab:hover::after { transform: scaleX(1); }
+
+  .cat { scroll-margin-top: calc(var(--header-h) + 56px); padding-block: clamp(4rem, 8vw, 7rem); }
+  .cat:nth-child(even) { background: var(--bg-soft); }
+  .cat__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .cat--flip .cat__photo { order: 2; }
+  .cat__photo { margin: 0; aspect-ratio: 5 / 4; position: sticky; top: calc(var(--header-h) + 88px); }
+  .cat__photo img { transition: transform 1s var(--ease); }
+  .cat:hover .cat__photo img { transform: scale(1.03); }
+  .cat__head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  .cat__n { font-weight: 900; font-size: 1rem; color: var(--blue); letter-spacing: .05em; }
+  .cat__icon { width: 56px; height: 56px; border-radius: 16px; background: var(--sky); color: var(--blue-700); display: grid; place-items: center; }
+  .cat .h2 { margin-bottom: 1.25rem; font-size: clamp(2.2rem, 4.4vw, 3.8rem); overflow-wrap: anywhere; }
+  .cat__label { margin: 1.75rem 0 .75rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .cat__list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .cat__list li { display: flex; gap: .9rem; align-items: center; padding: .8rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); transition: border-color .2s, transform .3s var(--ease); }
+  .cat__list li:hover { border-color: var(--blue); transform: translateX(4px); }
+  .cat__list li > span { width: 38px; height: 38px; border-radius: 10px; background: var(--sky); color: var(--blue-700); display: grid; place-items: center; flex-shrink: 0; }
+  .cat__list strong { display: block; color: var(--navy); font-size: 1rem; }
+  .cat__list small { color: var(--muted); font-size: .88rem; }
+  .cat__empty { display: flex; gap: .7rem; align-items: flex-start; margin-top: 1.5rem; padding: 1rem 1.1rem; border-radius: 12px; background: #fff; border: 1px dashed #b9cbd8; color: var(--navy); }
+  .cat__empty :global(.icon) { flex-shrink: 0; color: var(--blue); margin-top: 2px; }
+  .cat__btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
+
+  @media (max-width: 900px) {
+    .phero__grid, .cat__grid { grid-template-columns: 1fr; }
+    .cat--flip .cat__photo { order: 0; }
+    .cat__photo { position: static; }
+    .phero__photo { aspect-ratio: 16 / 9; }
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLAnchorElement>('[data-tab]');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === e.target.id; t.classList.toggle('is-active', on);
+        if (on && t.parentElement) { const p = t.parentElement; p.scrollTo({ left: t.offsetLeft - (p.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); }
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('[data-cat]').forEach((s) => spy.observe(s));
+</script>
